@@ -1,0 +1,26 @@
+
+name: deploy-app
+
+on:
+  pull_request:
+    branches:
+      - main
+    types: [opened, synchronize, reopened]
+
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Validate application
+        if: github.event_name == 'pull_request'
+        run: echo "Validating app..."
+
+      - name: Deploy application
+        if: github.event_name == 'push'
+        run: echo "Deploying app..."
+
